@@ -25,6 +25,18 @@ import Aggro1 from './images/Blog/11032026/Aggro1.png';
 import Aggro2 from './images/Blog/11032026/Aggro2.png';
 import Grass from './images/Blog/11032026/Grass.png';
 import OpenWorld from './images/Blog/11032026/OpenWorld.png';
+import Cammo1 from './images/Blog/11262026/Cammo1.png';
+import Cammo2 from './images/Blog/11262026/Cammo2.png';
+import Cammo3 from './images/Blog/11262026/Cammo3.png';
+import Cammo4 from './images/Blog/11262026/Cammo4.png';
+import Hunter1 from './images/Blog/11262026/Hunter1.png';
+import Hunter2 from './images/Blog/11262026/Hunter2.png';
+import Hunter3 from './images/Blog/11262026/Hunter3.png';
+import Hunter4 from './images/Blog/11262026/Hunter4.png';
+import Beast1 from './images/Blog/11262026/Beast1.png';
+import Beast2 from './images/Blog/11262026/Beast2.png';
+import AetherfluffBeetleSprite from './images/Sprites/AetherfluffBeetleSprite_1.png';
+import AetherBeetleCard from './images/CardArt/Summons/AetherBeetle_CardArt1.png';
 
 
 
@@ -347,6 +359,114 @@ function Blog() {
                     </ul>
 
                     <p>That's abilities, threat, and the open road covered. Stay tuned, adventurer!</p>
+                </>
+            ),
+        },
+        {
+            date: '11/26/2026',
+            content: (
+                <>
+                    <h1>Teeth at Last &mdash; Marked, Bonded &amp; Camouflaged</h1>
+                    <p>Last time it was abilities, aggro, and stepping off the map entirely into the Open World. This update is smaller in scope but satisfying in a different way: a handful of cards that had been sitting in your hand looking good and doing absolutely nothing finally have real teeth, plus a new face for one of your oldest little companions.</p>
+
+                    <h2>Camouflage Actually Hides You Now</h2>
+                    <p><b>Camouflage</b> used to just hand you a flat +Evasion and call it a day &mdash; fine on paper, but it never really felt like &ldquo;blending into the surroundings.&rdquo; It now grants real <b>Weak Invisibility</b>: cast it and enemies simply can't see you at all, unless one of them gets within 3 tiles. Move, Guard, or End your turn and the illusion holds; do anything else and it breaks.</p>
+                    <div style={{ display: 'flex', flexWrap: 'wrap', gap: '20px', margin: '15px 0' }}>
+                        {[
+                            { src: Cammo1, label: 'Camouflage', desc: 'Placeholder AI art for now — every placeholder in the game will eventually be replaced with human-made art.', isCard: true },
+                            { src: Cammo2, label: 'Still visible to your own side', desc: "The caster's own team can always see an invisible ally, same as ever." },
+                            { src: Cammo3, label: "Hidden from the enemy's eyes", desc: "Enemy units simply can't see a camouflaged unit from beyond 3 tiles." },
+                            { src: Cammo4, label: 'Get too close, and it breaks', desc: 'Move within 3 tiles of a camouflaged unit and it reveals itself.' },
+                        ].map(({ src, label, desc, isCard }) => (
+                            <div key={label} style={{ textAlign: 'center', maxWidth: '260px' }}>
+                                <img
+                                    src={src}
+                                    alt={label}
+                                    title={label}
+                                    loading="lazy"
+                                    style={{ width: '100%', borderRadius: isCard ? '8px' : '4px', display: 'block' }}
+                                />
+                                <strong style={{ display: 'block', marginTop: '8px' }}>{label}</strong>
+                                <span style={{ fontSize: '0.85rem', color: '#ccc' }}>{desc}</span>
+                            </div>
+                        ))}
+                    </div>
+
+                    <h2>Hunter's Mark Actually Marks Something</h2>
+                    <p>Paint a distant enemy with <b>Hunter's Mark</b> and for the next 3 turns, everything that hits them &mdash; your attacks, your allies', anyone's &mdash; deals 15% more damage, with mitigation already factored in before that bonus lands. It's a real damage amplifier now, not just a status icon that used to do nothing at all.</p>
+                    <div style={{ display: 'flex', flexWrap: 'wrap', gap: '20px', margin: '15px 0' }}>
+                        {[
+                            { src: Hunter1, label: "Hunter's Mark", desc: 'Placeholder art, same as every card still waiting on its final look.', isCard: true },
+                            { src: Hunter2, label: "What the card promises", desc: "The card's own damage-bonus descriptor, spelled out plainly." },
+                            { src: Hunter3, label: 'Marked, and it shows', desc: 'The Marked affliction listed on a target’s own status effects.' },
+                            { src: Hunter4, label: 'Showing its work', desc: 'The dev console’s full damage math, the +15% Marked bonus included.' },
+                        ].map(({ src, label, desc, isCard }) => (
+                            <div key={label} style={{ textAlign: 'center', maxWidth: '260px' }}>
+                                <img
+                                    src={src}
+                                    alt={label}
+                                    title={label}
+                                    loading="lazy"
+                                    style={{ width: '100%', borderRadius: isCard ? '8px' : '4px', display: 'block' }}
+                                />
+                                <strong style={{ display: 'block', marginTop: '8px' }}>{label}</strong>
+                                <span style={{ fontSize: '0.85rem', color: '#ccc' }}>{desc}</span>
+                            </div>
+                        ))}
+                    </div>
+
+                    <h2>Beast Bond Strengthens Your Companion</h2>
+                    <p>Tamed a beast and want it hitting harder and moving faster? <b>Beast Bond</b> now grants your tamed companion +4 Strength and +4 Speed for 3 turns &mdash; a real bond, not just a nice sentence on a card. Try to cast it with no tamed beast nearby and it'll politely tell you there's nothing to bond with, instead of pretending to do something.</p>
+                    <div style={{ display: 'flex', flexWrap: 'wrap', gap: '20px', margin: '15px 0' }}>
+                        {[
+                            { src: Beast1, label: 'Beast Bond', desc: 'Placeholder art, same as Hunter’s Mark above.', isCard: true },
+                            { src: Beast2, label: 'A stronger, faster Bearat', desc: 'The Bonded buff on a tamed Bearat — +4 STR, +4 Speed, right there on its stat sheet.' },
+                        ].map(({ src, label, desc, isCard }) => (
+                            <div key={label} style={{ textAlign: 'center', maxWidth: '260px' }}>
+                                <img
+                                    src={src}
+                                    alt={label}
+                                    title={label}
+                                    loading="lazy"
+                                    style={{ width: '100%', borderRadius: isCard ? '8px' : '4px', display: 'block' }}
+                                />
+                                <strong style={{ display: 'block', marginTop: '8px' }}>{label}</strong>
+                                <span style={{ fontSize: '0.85rem', color: '#ccc' }}>{desc}</span>
+                            </div>
+                        ))}
+                    </div>
+
+                    <h2>A New Face for the Aetherfluff Beetle</h2>
+                    <p>The Aetherfluff Beetle &mdash; your mana-restoring little buddy &mdash; finally traded in its generic placeholder look for real art of its own. It's got its own unique sprite on the battlefield now instead of the shared gray pawn stand-in every unfinished summon uses, and its own card art in your hand instead of the generic summon-card template.</p>
+                    <div style={{ display: 'flex', flexWrap: 'wrap', gap: '20px', margin: '15px 0', alignItems: 'flex-end' }}>
+                        <div style={{ textAlign: 'center' }}>
+                            <img
+                                src={AetherfluffBeetleSprite}
+                                alt="Aetherfluff Beetle battlefield sprite"
+                                title="Aetherfluff Beetle"
+                                loading="lazy"
+                                style={{ imageRendering: 'pixelated', height: '140px', display: 'block', margin: '0 auto' }}
+                            />
+                            <span style={{ fontSize: '0.8rem', color: '#ccc', marginTop: '6px', display: 'block' }}>Its new battlefield sprite</span>
+                        </div>
+                        <div style={{ textAlign: 'center', maxWidth: '240px' }}>
+                            <img
+                                src={AetherBeetleCard}
+                                alt="Aetherfluff Beetle card art"
+                                title="Aetherfluff Beetle"
+                                loading="lazy"
+                                style={{ width: '100%', borderRadius: '8px', display: 'block' }}
+                            />
+                            <span style={{ fontSize: '0.8rem', color: '#ccc', marginTop: '6px', display: 'block' }}>Its new card art</span>
+                        </div>
+                    </div>
+
+                    <h2>Smaller Things Worth Mentioning</h2>
+                    <ul>
+                        <li>Curious exactly how a hit's damage adds up? The dev console/terminal log now prints the full math behind every landed hit &mdash; base damage, stat scaling, crits, racial vulnerabilities, Hunter's Mark's own bonus, and mitigation &mdash; not just the final number.</li>
+                    </ul>
+
+                    <p>That's three cards finally earning their keep, and a beetle with a face of its own. Stay tuned, adventurer!</p>
                 </>
             ),
         },

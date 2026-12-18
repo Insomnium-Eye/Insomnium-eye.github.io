@@ -2,6 +2,7 @@ import React from 'react';
 import Modal from './Modal';
 import ApprenticeSorcArt from './images/ApprenticeSorc_copy.png';
 import HighlightText from './HighlightText';
+import MoveSections from './MoveSections';
 
 function SorcererModal({ onClose }) {
     return (
@@ -22,14 +23,7 @@ function SorcererModal({ onClose }) {
                         <h2>Introduction</h2>
                         <p><HighlightText text="The Apprentice Sorcerer represents the foundational tier of arcane mastery, comprising dedicated students of the mystical arts who hone their craft through rigorous study and practice. Capable of wielding any Sorcerer class spell up to level 20, these initiates specialize in delivering high-damage magic spells, complemented by a select array of mobility-enhancing incantations such as Teleport and Mana Shield. Their repertoire further includes the summoning of formidable Elementals and Arcane Spirits, showcasing their early potential to manipulate the ethereal forces of Ozvaram." /></p>
                     </section>
-                    <section>
-                        <h2>Attacks</h2>
-                        <p>[Coming Soon]</p>
-                    </section>
-                    <section>
-                        <h2>Spells</h2>
-                        <p>[Coming soon]</p>
-                    </section>
+                    <MoveSections characterClass="Sorcerer" />
                 </div>
             </div>
         </Modal>

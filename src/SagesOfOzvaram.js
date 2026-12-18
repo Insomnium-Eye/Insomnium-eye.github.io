@@ -8,11 +8,22 @@ import SorcererModal from './SorcererModal';
 import WarriorModal from './WarriorModal';
 import ClericModal from './ClericModal';
 import HunterModal from './HunterModal';
+import SummonModal from './SummonModal';
+import SorcererSprite from './images/Sprites/SorcererSprite_1 copy.png';
+import WarriorSprite from './images/Sprites/Lethios_Sprite_1.png';
+import ClericSprite from './images/Sprites/Cleric Sprite_1 copy.png';
+import HunterSprite from './images/Sprites/Hunter Sprite_1.png';
+import RoachlinSprite from './images/Sprites/Roachgoblin_Sprite_1.png';
+import AetherfluffBeetleSprite from './images/Sprites/AetherfluffBeetleSprite_1.png';
+import DuskRoachlinCard from './images/CardArt/Summons/DuskRoachlin_CardArt1.png';
+import AetherBeetleCard from './images/CardArt/Summons/AetherBeetle_CardArt1.png';
 
 function SagesOfOzvaram({ expanded = false }) {
     const [featuresOpen, setFeaturesOpen] = useState(expanded);
     const [charactersOpen, setCharactersOpen] = useState(expanded);
     const [storyOpen, setStoryOpen] = useState(expanded);
+    const [eliteOpen, setEliteOpen] = useState(true);
+    const [summonsOpen, setSummonsOpen] = useState(false);
     const [modalOpen, setModalOpen] = useState(false);
     const [selectedCharacter, setSelectedCharacter] = useState(null);
 
@@ -31,17 +42,28 @@ function SagesOfOzvaram({ expanded = false }) {
         setSelectedCharacter(null);
     };
 
+    // Elite Summoners: the playable casters.
     const characters = [
-        { name: 'Sorcerer', avatar: ApprenticeSorcAvatar },
-        { name: 'Warrior', avatar: ApprenticeWarriorAvatar },
-        { name: 'Cleric', avatar: ApprenticeClericAvatar },
-        { name: 'Hunter', avatar: ApprenticeHunterAvatar },
+        { name: 'Sorcerer', avatar: ApprenticeSorcAvatar, sprite: SorcererSprite },
+        { name: 'Warrior', avatar: ApprenticeWarriorAvatar, sprite: WarriorSprite },
+        { name: 'Cleric', avatar: ApprenticeClericAvatar, sprite: ClericSprite },
+        { name: 'Hunter', avatar: ApprenticeHunterAvatar, sprite: HunterSprite },
     ];
+
+    // Summons: creatures called onto the field from summon cards.
+    const summons = [
+        { name: 'Dusk Roachlin', cardArt: DuskRoachlinCard, sprite: RoachlinSprite },
+        { name: 'Aetherfluff Beetle', cardArt: AetherBeetleCard, sprite: AetherfluffBeetleSprite },
+    ];
+    const selectedSummon = summons.find(s => s.name === selectedCharacter);
+
+    const rowStyle = { cursor: 'pointer', display: 'flex', alignItems: 'center', gap: '1rem', marginBottom: '1rem' };
+    const spriteStyle = { height: '50px', width: 'auto', imageRendering: 'pixelated', margin: '0' };
 
     return (
         <div>
             <img src={SagesLogo} alt="Sages of Ozvaram Logo" width="250" />
-            <a href="https://docs.google.com/document/d/1zYVQhJ0ybtyVicHCFv6l_SrJ98ufJMEw3PHvlvrbQOc/edit?usp=sharing" rel="noreferrer">View Game Design Document</a>
+            <a href="https://github.com/Insomnium-Eye/SagesOfOzvaram#readme" target="_blank" rel="noreferrer">View the game's README on GitHub</a>
             <h2>Core Mechanics</h2>
             <b>Turn-based Combat</b><br />
             Units take turns based on speed, allocated 5 action points to expend judiciously on attacks, spellcasting, movement, item utilization, environmental interaction, or defensive maneuvers.<br />
@@ -74,13 +96,31 @@ function SagesOfOzvaram({ expanded = false }) {
             )}
             <h2 onClick={toggleCharacters} style={{ cursor: 'pointer' }}>Characters {charactersOpen ? '▼' : '◄'}</h2>
             {charactersOpen && (
-                <div>
-                    {characters.map((char, index) => (
-                        <div key={index} onClick={() => openModal(char.name)} style={{ cursor: 'pointer', display: 'flex', alignItems: 'center', marginBottom: '1rem' }}>
-                            <img src={char.avatar} alt={`${char.name} Avatar`} width="50" style={{ margin: '0' }} />
-                            <span style={{ marginLeft: '1rem' }}>{char.name}</span>
+                <div style={{ marginLeft: '1rem' }}>
+                    <h3 onClick={() => setEliteOpen(!eliteOpen)} style={{ cursor: 'pointer' }}>Elite Summoners {eliteOpen ? '▼' : '◄'}</h3>
+                    {eliteOpen && (
+                        <div>
+                            {characters.map(char => (
+                                <div key={char.name} onClick={() => openModal(char.name)} style={rowStyle}>
+                                    <img src={char.avatar} alt={`${char.name} Avatar`} width="50" style={{ margin: '0' }} />
+                                    <img src={char.sprite} alt={`${char.name} Sprite`} style={spriteStyle} />
+                                    <span>{char.name}</span>
+                                </div>
+                            ))}
                         </div>
-                    ))}
+                    )}
+                    <h3 onClick={() => setSummonsOpen(!summonsOpen)} style={{ cursor: 'pointer' }}>Summons {summonsOpen ? '▼' : '◄'}</h3>
+                    {summonsOpen && (
+                        <div>
+                            {summons.map(summon => (
+                                <div key={summon.name} onClick={() => openModal(summon.name)} style={rowStyle}>
+                                    <img src={summon.cardArt} alt={`${summon.name} Card Art`} style={{ height: '70px', width: 'auto', borderRadius: '4px', margin: '0' }} />
+                                    <img src={summon.sprite} alt={`${summon.name} Sprite`} style={spriteStyle} />
+                                    <span>{summon.name}</span>
+                                </div>
+                            ))}
+                        </div>
+                    )}
                 </div>
             )}
             <h2 onClick={toggleStory} style={{ cursor: 'pointer' }}>Story {storyOpen ? '▼' : '◄'}</h2>
@@ -97,6 +137,7 @@ function SagesOfOzvaram({ expanded = false }) {
                     {selectedCharacter === 'Warrior' && <WarriorModal onClose={closeModal} />}
                     {selectedCharacter === 'Cleric' && <ClericModal onClose={closeModal} />}
                     {selectedCharacter === 'Hunter' && <HunterModal onClose={closeModal} />}
+                    {selectedSummon && <SummonModal {...selectedSummon} onClose={closeModal} />}
                 </>
             )}
         </div>

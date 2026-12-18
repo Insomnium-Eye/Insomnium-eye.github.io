@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { Link } from 'react-router-dom';
 import GridDemo from './images/GridDemo.PNG'; // Adjust path if needed
 import A1 from './images/Arena1.PNG';
 import A2 from './images/Arena2.PNG';
@@ -37,6 +38,12 @@ import Beast1 from './images/Blog/11262026/Beast1.png';
 import Beast2 from './images/Blog/11262026/Beast2.png';
 import AetherfluffBeetleSprite from './images/Sprites/AetherfluffBeetleSprite_1.png';
 import AetherBeetleCard from './images/CardArt/Summons/AetherBeetle_CardArt1.png';
+import KnockbackDemo from './images/Blog/12172026/Knockback_Demo.mp4';
+import ProjectileAnimation from './images/Blog/12172026/Projectile_Animation.mp4';
+import Flames from './images/Blog/12172026/Flames.png';
+import FrostNovaClip from './images/Blog/12172026/FrostNova.mp4';
+import Tree1 from './images/Blog/12172026/Tree1.png';
+import Tree2 from './images/Blog/12172026/Tree2.png';
 
 
 
@@ -467,6 +474,119 @@ function Blog() {
                     </ul>
 
                     <p>That's three cards finally earning their keep, and a beetle with a face of its own. Stay tuned, adventurer!</p>
+                </>
+            ),
+        },
+        {
+            date: '12/17/2026',
+            content: (
+                <>
+                    <h1>Spellbooks Complete &mdash; Knockback, Fire, Frost &amp; Falling Trees</h1>
+                    <p>Big milestone this time: <b>every Sorcerer and Hunter spell is now implemented and fully play-tested</b>. Rather than walk through them one by one, you can browse every attack and spell for each class over on the <Link to="/games">Games page</Link> &mdash; just open the Characters tab and click a character. Instead, this post is about the new systems those spells dragged into the game with them.</p>
+
+                    <h2>Knockback That Actually Knocks You Back</h2>
+                    <p>Knockback now comes in severities &mdash; Weak, Minor, Moderate, Major and Severe &mdash; ranging from a 1-tile shove to sending a unit flying 10 tiles. Get knocked into a wall, a tree, or the edge of the map and you <b>bounce</b>, carrying the rest of the knockback (minus one) back the other way. Get knocked into <i>another unit</i> and you bounce off them too &mdash; and they take damage from the impact, with a chance of being knocked flat on their back. Line enemies up carefully and one big blast can bowl through a whole group.</p>
+
+                    <figure style={{ margin: '15px 0' }}>
+                        <video
+                            autoPlay
+                            loop
+                            muted
+                            playsInline
+                            preload="metadata"
+                            style={{ width: '100%', maxWidth: '600px', display: 'block' }}
+                        >
+                            <source src={KnockbackDemo} type="video/mp4" />
+                            Your browser does not support the video tag.
+                        </video>
+                        <figcaption style={{ fontSize: '0.85rem', color: '#ccc', marginTop: '6px' }}>Knocked flying &mdash; bouncing off walls and other units, spinning through the air.</figcaption>
+                    </figure>
+
+                    <h2>Animations</h2>
+                    <p>Things finally move like they should. Knocked-back units are <b>tossed</b> through the air in arcs, hopping off whatever they hit &mdash; and the heaviest knockbacks send them spinning. Every projectile is its own animated object now, so a volley of bolts flies as a volley, each on its own curve, instead of a single shot standing in for all of them. Some spells also leave slow-moving projectiles out on the map that you can watch drift toward their target (and get out of the way of).</p>
+
+                    <figure style={{ margin: '15px 0' }}>
+                        <video
+                            autoPlay
+                            loop
+                            muted
+                            playsInline
+                            preload="metadata"
+                            style={{ width: '100%', maxWidth: '600px', display: 'block' }}
+                        >
+                            <source src={ProjectileAnimation} type="video/mp4" />
+                            Your browser does not support the video tag.
+                        </video>
+                        <figcaption style={{ fontSize: '0.85rem', color: '#ccc', marginTop: '6px' }}>Every bolt is its own animated projectile, and slow projectiles drift across the map toward their target.</figcaption>
+                    </figure>
+
+                    <h2>Burning &amp; Wildfire</h2>
+                    <p><b>Burning</b> was overhauled into tiers &mdash; Weak, Minor, Moderate, Major and Severe &mdash; each dealing a fixed amount of fire damage every turn and escalating the longer it lasts. Fire also spreads: <b>grass catches alight</b>, and a wildfire will crawl across the map, burning anyone standing in it, until it burns itself out or rain or water puts it out. Scorched grass is left behind as bare dirt. Being Wet keeps you from catching fire at all.</p>
+
+                    <figure style={{ margin: '15px 0' }}>
+                        <img
+                            src={Flames}
+                            alt="A field of burning grass"
+                            title="A field of burning grass"
+                            loading="lazy"
+                            style={{ width: '100%', maxWidth: '600px', display: 'block', borderRadius: '4px' }}
+                        />
+                        <figcaption style={{ fontSize: '0.85rem', color: '#ccc', marginTop: '6px' }}>A whole field of grass set alight &mdash; watch your step.</figcaption>
+                    </figure>
+
+                    <h2>Frost: Frostbite &amp; Ice Nova</h2>
+                    <p>The cold now bites. <b>Frostbite</b> (also in tiers) deals frost damage every time its victim spends AP, so every action hurts. <b>Ice Nova</b> leaves units chilled, slowing them down and making them easier to hit.</p>
+
+                    <figure style={{ margin: '15px 0' }}>
+                        <video
+                            autoPlay
+                            loop
+                            muted
+                            playsInline
+                            preload="metadata"
+                            style={{ width: '100%', maxWidth: '600px', display: 'block' }}
+                        >
+                            <source src={FrostNovaClip} type="video/mp4" />
+                            Your browser does not support the video tag.
+                        </video>
+                        <figcaption style={{ fontSize: '0.85rem', color: '#ccc', marginTop: '6px' }}>A wave of frost bursting out around the caster, chilling every unit it touches.</figcaption>
+                    </figure>
+
+                    <h2>Trees</h2>
+                    <p>Forests now have real <b>trees</b> in them. They block movement and projectiles, can be chopped down (sharp weapons do extra damage), and drop <b>Wood</b> when felled. They also burn &mdash; a tree caught in a wildfire will eventually collapse into <b>Ash</b> instead.</p>
+
+                    <div style={{ display: 'flex', flexWrap: 'wrap', gap: '20px', margin: '15px 0' }}>
+                        {[
+                            { src: Tree1, label: 'Trees in the forest', desc: 'Click a forest tile to see its tree: it blocks movement, has its own HP, and can catch fire from nearby flames.' },
+                            { src: Tree2, label: 'Timber!', desc: 'A felled tree leaves a Wood log behind to pick up.' },
+                        ].map(({ src, label, desc }) => (
+                            <div key={label} style={{ textAlign: 'center', maxWidth: '380px' }}>
+                                <img
+                                    src={src}
+                                    alt={label}
+                                    title={label}
+                                    loading="lazy"
+                                    style={{ width: '100%', borderRadius: '4px', display: 'block' }}
+                                />
+                                <strong style={{ display: 'block', marginTop: '8px' }}>{label}</strong>
+                                <span style={{ fontSize: '0.85rem', color: '#ccc' }}>{desc}</span>
+                            </div>
+                        ))}
+                    </div>
+
+                    <h2>Smaller Things Worth Mentioning</h2>
+                    <ul>
+                        <li><b>Channeled spells:</b> some spells now take a few turns to charge. Get Stunned, put to Sleep or Silenced mid-channel and the spell fizzles out.</li>
+                        <li><b>Silence</b> is a new affliction: no spells or abilities (summoning included), though attacks and items still work.</li>
+                        <li><b>Smarter afflictions:</b> an affliction's chance to land now depends on the attacker's INT against the target's RES (STR against DEF for physical hits). Hazardous tiles stay a simple flat chance.</li>
+                        <li><b>Multi-hit attacks</b> roll every hit separately, and some can misfire onto nearby tiles. Some attacks are now <b>Unavoidable</b> and simply can't miss.</li>
+                        <li>Clicking a map tile now opens a <b>Tile menu</b> describing everything on it, and hover tooltips got a lot richer.</li>
+                        <li>Press <b>Escape</b> mid-match for a pause menu &mdash; Resume, <b>Restart Match</b>, or Quit.</li>
+                        <li>Animals can no longer pick up items. Sorry, Bearat.</li>
+                        <li>Every dice roll in the game &mdash; hits, crits, afflictions, coin flips, even the weather &mdash; is now printed to the log, so you can see exactly why that 95% shot missed.</li>
+                    </ul>
+
+                    <p>Two classes down, two to go. Stay tuned, adventurer!</p>
                 </>
             ),
         },

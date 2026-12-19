@@ -75,9 +75,9 @@ export const characterData = {
             { name: 'Mace Bash', source: 'Light Mace', desc: "A heavy strike - a Mace specialist turns it into something much more precise and dangerous." },
         ],
         spells: [
-            { name: "Tez's Mercy", cost: '1 AP · 3 MP', desc: "A prayer to Tez, the god of light: restore 15% of the target's maximum HP.", inDevelopment: true },
-            { name: 'Clear Mind', cost: '1 AP · 2 MP', desc: "Calm an ally's aggression toward the caster for 2 turns.", inDevelopment: true },
-            { name: 'Minor Cleanse', cost: '1 AP · 2 MP', desc: 'Purify the target of a single affliction.', inDevelopment: true },
+            { name: "Tez's Mercy", cost: '1 AP · 3 MP', desc: "A prayer to Tez, the god of light: restore 15% of the target's maximum HP." },
+            { name: 'Clear Mind', cost: '1 AP · 2 MP', desc: "Reduce an enemy or neutral target's aggression toward the caster by 5. Fails if the target has no aggression." },
+            { name: 'Minor Cleanse', cost: '1 AP · 2 MP', desc: "Purify the target of one affliction of your choice. Costs MP equal to the affliction's severity (Weak 1 to Severe 5).", inDevelopment: true },
             { name: 'Radiant Bolt', cost: '1 AP · 3 MP', desc: 'A disciplined beam of holy LIGHT damage.', inDevelopment: true },
             { name: 'Blessing of Light', cost: '1 AP · 4 MP', desc: "+5 DEF and +5 RES, and the target's weapon deals bonus light damage for 2 turns.", inDevelopment: true },
             { name: 'Hallowed Ward', cost: '1 AP · 3 MP', desc: 'A soft halo of protection: +DEF/+RES for 2 turns.', inDevelopment: true },

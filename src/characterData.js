@@ -84,7 +84,7 @@ export const characterData = {
             { name: "Tez's Vigil", cost: '1 AP · 2 MP', desc: "Stand in prayer over any unit within 3 tiles (yourself included): it gains 2 AP on its next turn." },
             { name: 'Dawnfire Smite', cost: '1 AP · 4 MP', desc: "Call a pillar of dawn light onto a tile: an enemy there takes LIGHT damage and is Blinded. The beam stands for 5 turns, searing enemies who pass through it and gently healing allies." },
             { name: 'Mercy Reach', cost: '1 AP · 3 MP', desc: 'Pull an ally within 5 tiles to your side and mend them slightly with LIGHT healing.' },
-            { name: 'Purify', cost: '1 AP · 3 MP', desc: 'Strip a single harmful effect from the target.', inDevelopment: true },
+            { name: 'Dawn and Dusk', cost: '1 AP · 3 MP', desc: 'Bless an ally so LIGHT mends them at the start and end of each of their turns. Lasts 3 turns, then a coin flip each turn, up to 6.', inDevelopment: true },
             { name: 'Consecration', cost: '1 AP · 4 MP', desc: 'All adjacent allies gain +5 DEF and +5 RES for 2 turns.', inDevelopment: true },
             { name: 'Guardian Step', cost: '1 AP · 3 MP', desc: 'Step in to guard a nearby ally, reducing the harm they take for 1 turn.', inDevelopment: true },
             { name: 'Divine Rebuke', cost: '1 AP · 4 MP', desc: 'A harsh flash of LIGHT damage with a chance to Stun.', inDevelopment: true },

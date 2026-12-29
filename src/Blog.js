@@ -44,6 +44,8 @@ import Flames from './images/Blog/12172026/Flames.png';
 import FrostNovaClip from './images/Blog/12172026/FrostNova.mp4';
 import Tree1 from './images/Blog/12172026/Tree1.png';
 import Tree2 from './images/Blog/12172026/Tree2.png';
+import AggroLockShot from './images/Blog/12282026/Aggro1.png';
+import DawnfireSmiteShot from './images/Blog/12282026/DawnfireSMite.png';
 
 
 
@@ -587,6 +589,86 @@ function Blog() {
                     </ul>
 
                     <p>Two classes down, two to go. Stay tuned, adventurer!</p>
+                </>
+            ),
+        },
+        {
+            date: '12/28/2026',
+            content: (
+                <>
+                    <h1>Every Spell Complete &mdash; Clerics, Warriors &amp; Taking to the Skies</h1>
+                    <p>Another huge milestone: <b>every spell for all four classes is now implemented and fully play-tested</b> &mdash; the Cleric and the Warrior have joined the Sorcerer and Hunter. As before, you can browse every attack and spell over on the <Link to="/games">Games page</Link> (Characters tab, then click a character). This post covers the new systems those two classes brought with them, plus a big batch of work on summons &mdash; including the game's first <b>flying</b> creature.</p>
+
+                    <h2>Everything Moves Through the World</h2>
+                    <p>A unit never simply teleports from A to B anymore. Whether it walks, gets knocked back, charges, leaps, blinks, or is pulled by a spell, it travels through <b>every tile in between</b> &mdash; and whatever is on those tiles reacts the moment it passes. Knock an enemy back across a trap and the trap goes off mid-flight, stopping them right there. Bounce someone back and forth through a hazard and it hits them each time they pass. This one rule quietly makes every other system on this page work together.</p>
+
+                    <h2>Aggression Now Has Teeth</h2>
+                    <p>Every unit tracks how angry it is at every other unit, on a scale from 0 to 20. Until now that mostly nudged the AI's choices &mdash; now it's a rule. Once a unit's aggression toward a visible enemy reaches <b>10 or more</b>, it becomes <b>fixated</b>: it can only attack that target or move toward it. If several enemies have pushed it past 10, it goes after whoever angered it most. That applies to you, too &mdash; a fixated hero's menus lock down to attacking and closing in. A fixated unit also <b>can't Guard or end its turn</b> while it still has a way to attack or approach its target; it has to keep pressing the attack until its aggression drops below 10.</p>
+                    <p>This turns aggression into something you can play with. The Warrior can <b>Taunt</b> a single target or let out a <b>Challenging Roar</b> to drag every nearby enemy's attention onto themselves, while the Cleric can calm a foe with <b>Clear Mind</b> &mdash; or punish an angry one with <b>Divine Rebuke</b>, which barely stings a calm enemy but hits devastatingly hard against one at full fury.</p>
+
+                    <figure style={{ margin: '15px 0' }}>
+                        <img
+                            src={AggroLockShot}
+                            alt="A fixated unit's turn"
+                            title="A fixated unit's turn"
+                            loading="lazy"
+                            style={{ width: '100%', maxWidth: '600px', display: 'block', borderRadius: '4px' }}
+                        />
+                        <figcaption style={{ fontSize: '0.85rem', color: '#ccc', marginTop: '6px' }}>Fixated: no Guard, no End &mdash; only attacking or closing in on the target.</figcaption>
+                    </figure>
+
+                    <h2>Healing Has a Type</h2>
+                    <p>Just like damage, healing now has a type &mdash; the Cleric's heals are <b>LIGHT</b>. (That will matter more down the road: the undead and demons won't enjoy being "healed" by holy light.) Healing a friend draws the attention of nearby enemies, but patching up an enemy or a neutral creature doesn't. There's also a brand-new <b>DARK</b> damage type, wielded by the reworked Dusk Roachlin Priest.</p>
+
+                    <h2>Lingering Magic: Pillars, Auras &amp; Shields</h2>
+                    <p>Several spells now leave something behind on the battlefield:</p>
+                    <ul>
+                        <li><b>Pillars of light</b> &mdash; Dawnfire Smite calls a beam down onto a tile that blinds whoever it strikes, then stands for several turns, searing enemies who pass through it and gently healing allies.</li>
+                        <li><b>Auras that follow you</b> &mdash; Halo of Tez is a toggle you can switch on and off, healing every ally around the Cleric each turn for a small mana upkeep. The Warrior's <b>Shield Wall</b> halves the damage taken by everyone near them. Both move with their caster, and affect allies the caster passes along the way.</li>
+                        <li><b>Revealing the hidden</b> &mdash; Hallowed Ward lights up a far-off area, lifting the fog of war and exposing invisible units for a couple of turns.</li>
+                        <li><b>Toughening up</b> &mdash; buffs like <b>Last Stand</b> (more DEF and RES the closer you are to death), <b>Rage</b> (more STR every time you're hit) and <b>Counter Stance</b> (answering melee hits with your own weapon) make the Warrior a real wall.</li>
+                    </ul>
+
+                    <figure style={{ margin: '15px 0' }}>
+                        <img
+                            src={DawnfireSmiteShot}
+                            alt="Dawnfire Smite's pillar of light"
+                            title="Dawnfire Smite's pillar of light"
+                            loading="lazy"
+                            style={{ width: '100%', maxWidth: '600px', display: 'block', borderRadius: '4px' }}
+                        />
+                        <figcaption style={{ fontSize: '0.85rem', color: '#ccc', marginTop: '6px' }}>Dawnfire Smite's pillar of light, searing enemies who pass through it.</figcaption>
+                    </figure>
+
+                    <h2>Height &amp; Flight</h2>
+                    <p>The battlefield now has a third dimension. Every unit and object has a <b>height</b>, and attacks have a vertical reach as well as a horizontal one &mdash; shooting down at a target is easier than shooting up at one. Trees now come in all sizes, from 4 to 20 meters tall.</p>
+                    <p>The first creature to make use of it is the <b>Gloamraven Ossuary</b>, a primitive giant corvid. It can <b>Ascend</b> and <b>Descend</b>, flying over the battlefield out of reach &mdash; but it has to swoop down to attack, putting itself at risk. Stun it, put it to sleep or knock it down and it drops out of the sky, taking fall damage. Its signature move is <b>Grab</b>: it snatches up a unit and carries it off into the air. The captive can try to <b>Struggle</b> free, the raven might lose its grip, or it can simply let go &mdash; and whoever falls takes damage from the height. The Gloamraven is still being play-tested, so expect changes.</p>
+
+                    {/* IMAGE PLACEHOLDER GOES HERE - Screenshot: the Gloamraven Ossuary in flight (or carrying a grabbed unit). Suggested file: images/Blog/12282026/Gloamraven.png */}
+
+                    <h2>Summons, Reworked</h2>
+                    <p>Seven of the game's summons are now fully play-tested, and several got a new identity along the way:</p>
+                    <ul>
+                        <li><b>Brambleboar</b> &mdash; now the fastest creature in the game: fragile and weak in a fight, but it leaves a <b>trail of brambles</b> wherever it runs. Anything stepping through takes damage, slows down and starts bleeding. Brambles wither after a few turns, or the moment a hit lands on anyone standing in them.</li>
+                        <li><b>Mireback Slogger</b> &mdash; gained <b>Bulwark</b>, turning itself into a living wall that shrugs off almost all damage, but can't move until its next turn.</li>
+                        <li><b>Lanternmoth Cinderwing</b> &mdash; a glowing cave moth that spreads small bursts of mana, healing and calm to nearby allies, and can set targets alight with its Ember Spray.</li>
+                        <li><b>Dusk Roachlin Priest</b> &mdash; its Shadow Weave is now a cone of DARK damage, and its new <b>Chitin Ward</b> heals allies (twice as well for fellow Roachlins).</li>
+                        <li><b>Bearat</b> &mdash; its Maul now hits much harder, with a chance to Stun and to cause Bleeding. A proper attack summon at last.</li>
+                        <li><b>Siltfin Mawpike</b> <i>(still in testing)</i> &mdash; a river-dwelling ambush predator. Slow and easy to spot on land, but in water it vanishes beneath the surface, faster and deadlier &mdash; until it strikes and gives itself away.</li>
+                    </ul>
+
+                    {/* IMAGE PLACEHOLDER GOES HERE - Screenshot: a Brambleboar's bramble trail across the map. Suggested file: images/Blog/12282026/Brambles.png */}
+
+                    <h2>Smaller Things Worth Mentioning</h2>
+                    <ul>
+                        <li><b>Disarm</b> knocks a weapon clean out of its owner's hands &mdash; it lands on the ground, and anyone can pick it up. Weapons and consumables now share one carry-weight limit.</li>
+                        <li><b>Bodyguard</b> keeps the Warrior glued to an ally, blocking enemies who try to close in, intercepting shots aimed at them, and swapping places to take a melee hit in their stead.</li>
+                        <li><b>Iron Will</b> makes the Warrior immune to anything that would stop them moving &mdash; Stun, Root, Sleep, Slow and Knockdown alike.</li>
+                        <li>Attacks are now properly sorted into <b>melee</b> and <b>ranged</b>.</li>
+                        <li>The Debug sandbox now has two teams (Sorcerer and Hunter against Warrior and Cleric), and the dev console gained commands to afflict any unit or set exactly how angry one unit is at another &mdash; handy for testing all of the above.</li>
+                    </ul>
+
+                    <p>Four classes down &mdash; now the real fun of making them fight each other begins. Stay tuned, adventurer!</p>
                 </>
             ),
         },
